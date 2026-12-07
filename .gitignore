@@ -1,0 +1,4 @@
+node_modules/
+release/
+*.png.tmp
+.DS_Store
