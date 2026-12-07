@@ -2,17 +2,23 @@
 
 Eine eigenständige Schach-App ohne Internet, ohne Konto, ohne Abo. Alles läuft lokal auf deinem Computer.
 
-## Sofort ausprobieren (ohne Installation)
-Doppelklick auf **`dist/schach.html`** – öffnet sich in Chrome, Edge oder Firefox und funktioniert offline.
+## Installieren (Windows) – Schritt für Schritt
+Es gibt keinen fertigen Installer im Repository. Du baust ihn einmal selbst per Doppelklick (ca. 5 bis 10 Minuten).
 
-## Als .exe bauen (Windows)
-1. Einmalig **Node.js (LTS)** installieren: https://nodejs.org
-2. Doppelklick auf **`BAUEN.bat`** (braucht beim ersten Mal Internet für `npm install`)
-3. Im Ordner **`release/`** liegen danach:
-   - `Koenigsweg-1.0.0-x64.exe` – Installer
-   - eine **portable** `.exe` – ohne Installation direkt startbar
+**Was du installieren musst:** nur **Node.js (LTS)** von https://nodejs.org (Standardeinstellungen, immer „Weiter“). Kein Git, kein Python, kein Konto.
+Du brauchst nur beim ersten Bauen Internet (ca. 150 MB) und etwa 1 GB freien Speicher. Die fertige App läuft komplett offline.
 
-Zum Testen als Desktop-Fenster ohne Bauen: **`STARTEN.bat`**.
+1. Node.js (LTS) installieren, Rechner neu starten, falls verlangt.
+2. Auf GitHub auf **Code → Download ZIP** klicken.
+3. ZIP **entpacken** (Rechtsklick → „Alle extrahieren“), z. B. nach `C:\Koenigsweg`. Nicht aus der ZIP heraus starten.
+4. **`BAUEN.bat`** doppelklicken und warten, bis „Fertig“ erscheint.
+5. Im Ordner **`release`** liegt `Koenigsweg-Setup-1.0.0.exe` (Installer mit Verknüpfung) und `Koenigsweg-Portable-1.0.0.exe` (ohne Installation, auch für USB-Stick).
+6. Installer oder portable Datei doppelklicken und spielen.
+
+Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf **Weitere Informationen → Trotzdem ausführen** (die App ist nicht signiert).
+
+**Ohne Bauen ausprobieren:** `dist/schach.html` doppelklicken, öffnet sich im Browser und läuft offline.
+**Desktop-Fenster ohne .exe:** `STARTEN.bat`.
 
 ## Was drin ist
 - **Gegen Bots spielen**: 14 Elo-Stufen (250–3000) und 14 Charakter-Bots mit eigenem Stil

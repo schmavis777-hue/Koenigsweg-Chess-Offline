@@ -17,10 +17,31 @@
   "build": {
     "appId": "ch.koenigsweg.schach",
     "productName": "Königsweg",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["electron/**", "dist/**", "build/icon.png", "package.json"],
-    "win": { "target": ["portable", "nsis"], "icon": "build/icon.png" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
-    "artifactName": "Koenigsweg-${version}-${arch}.${ext}"
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "Koenigsweg-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Koenigsweg-Portable-${version}.${ext}"
+    }
   }
 }

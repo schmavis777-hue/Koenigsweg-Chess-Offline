@@ -15,8 +15,8 @@ call npm run dist
 if errorlevel 1 goto fehler
 echo.
 echo Fertig! Die .exe liegt im Ordner "release":
-echo   Koenigsweg-1.0.0-x64.exe          ^(Installer^)
-echo   Koenigsweg-1.0.0-x64 portable     ^(ohne Installation, direkt startbar^)
+echo   Koenigsweg-Setup-1.0.0.exe       ^(Installer^)
+echo   Koenigsweg-Portable-1.0.0.exe    ^(ohne Installation, direkt startbar^)
 start "" release
 pause
 exit /b 0

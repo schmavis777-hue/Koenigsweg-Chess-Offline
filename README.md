@@ -34,31 +34,49 @@
 
 ## Installation
 
-You need nothing for option 1. Options 2 and 3 need [Node.js](https://nodejs.org) (LTS).
+There is no ready-made installer in this repository. You build it once on your own PC with a double-click. This takes about 5 to 10 minutes. Windows 10 or 11 (64-bit) is recommended.
 
-### Option 1: just open it (no install)
-1. Download or clone this repository.
-2. Open `dist/schach.html` in Chrome, Edge or Firefox. It works offline.
+### What you need to install
+| Program | Why | Where |
+|---|---|---|
+| **Node.js (LTS version)** | Builds the app. This is the only program you have to install yourself. | [nodejs.org](https://nodejs.org) |
 
-### Option 2: desktop window
-```bash
-git clone https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline.git
-cd Koenigsweg-Chess-Offline
-npm install        # once, needs internet
-npm start          # builds and opens the desktop app
-```
-On Windows you can also double-click `STARTEN.bat`.
+Also needed: an internet connection **for the first build only** (it downloads about 150 MB of build tools) and about 1 GB of free disk space. The finished app works completely offline.
 
-### Option 3: build a Windows `.exe`
-```bash
-npm install
-npm run dist
-```
-Or double-click `BAUEN.bat` on Windows. The installer and a portable `.exe` appear in `release/`.
-The `.exe` has to be built on your own machine, it is not part of this repository.
+You do **not** need Git, Python, Visual Studio or an account of any kind.
 
-### Rebuilding the single HTML file
-After changing anything in `src/`, run `node build.js`. It writes `dist/schach.html`.
+### Install on Windows (step by step)
+1. **Install Node.js.** Download the **LTS** version from [nodejs.org](https://nodejs.org), run the installer and keep clicking "Next" with the default settings. Restart the PC if the installer asks for it.
+2. **Download the app.** On this page click the green **Code** button, then **Download ZIP**.
+3. **Extract the ZIP.** Right-click the file, choose **Extract All…**, and put the folder somewhere simple such as `C:\Koenigsweg`. Do not run it from inside the ZIP file.
+4. **Build it.** Open the extracted folder and double-click **`BAUEN.bat`**. A black window opens and installs the tools and builds the app. Wait until it says "Fertig" (done). Do not close the window before that.
+5. **Install or start it.** A folder named **`release`** opens automatically. It contains:
+   - `Koenigsweg-Setup-1.0.0.exe`: the **installer**. Double-click it to install the app with a Start menu and desktop shortcut.
+   - `Koenigsweg-Portable-1.0.0.exe`: the **portable version**. It needs no installation, just double-click it. You can also copy it to a USB stick.
+6. **Start playing.** Open "Königsweg" from the desktop shortcut or double-click the portable `.exe`.
+
+After this you no longer need Node.js, the ZIP or an internet connection to play.
+
+**If Windows shows "Windows protected your PC":** the app is not code-signed, so SmartScreen warns about it. Click **More info**, then **Run anyway**.
+
+### Quickest way to try it without building anything
+Extract the ZIP and double-click **`dist/schach.html`**. It opens in Chrome, Edge or Firefox and works offline. Some browser features (such as the optional voice setup) can behave slightly differently than in the desktop app.
+
+### Other options
+- **Desktop window without building an `.exe`:** double-click `STARTEN.bat`, or run `npm install` once and then `npm start`.
+- **Command line build:** `npm install` then `npm run dist`. The files appear in `release/`.
+- **After changing the source:** run `node build.js` to regenerate `dist/schach.html`.
+- **macOS and Linux:** `BAUEN.bat` is Windows only. Run `npm install && npm start` to use the desktop window. Building installers for these systems is untested.
+
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| "Node.js fehlt" (Node.js is missing) | Install Node.js LTS from [nodejs.org](https://nodejs.org), then close and reopen the window and run `BAUEN.bat` again. |
+| The build stops with a red error | Check that you are online and that the folder path has no special characters. Run `BAUEN.bat` again. If it still fails, open an issue and paste the last 20 lines of the window. |
+| Antivirus deletes or blocks the `.exe` | Unsigned apps are sometimes flagged by mistake. Allow the file in your antivirus, or use `dist/schach.html` instead. |
+| Nothing happens when double-clicking `BAUEN.bat` | You are probably inside the ZIP file. Extract it first. |
+
+The Windows build was not tested in this repository's environment, so please report problems you run into.
 
 ## How to use
 
@@ -107,7 +125,7 @@ Some UI tests expect a local mock audio file at `/tmp/fake.wav`.
 - The "AI" is a self-written classical chess engine, not a neural network and not an LLM. Bot Elo values are approximations. It is not Stockfish-strong.
 - Opening lines end where the database ends (usually 5 to 12 moves) and have no per-move comments. Deeper lines can be imported as PGN.
 - The ElevenLabs integration was only tested against a mocked API, not against the real service.
-- The `.exe` is not built in this repository and the Windows packaging was not tested here.
+- The `.exe` has to be built on your own PC with `BAUEN.bat`. The Windows packaging was not tested by the author of the code.
 - The coach personalities are original characters and do not imitate real people.
 
 ## Credits and license
