@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#1a1c20;display:flex;gap:30px;padding:20px}#a,#b{--bs:520px}</style><link rel="stylesheet" href="../src/css/board.css"></head><body>
+<div id="a"></div><div id="b"></div>
+<script src="../src/js/board.js"></script>
+<script>
+var a=new Board(document.getElementById('a'),{});a.setFen('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4');a.root.classList.add('tex-wood');
+var b=new Board(document.getElementById('b'),{});b.root.classList.add('tex-marble');b.setFen('r3k2r/ppp2ppp/2n1bn2/3qp3/3P4/2N1BN2/PPPQ1PPP/2KR1B1R b kq - 0 1');b.setOrientation('b');
+b.root.style.setProperty('--lt','#dfe3e8');b.root.style.setProperty('--dk','#8c97a8');
+b.root.style.setProperty('--wf','#ffffff');b.root.style.setProperty('--ws','#c9ccd2');b.root.style.setProperty('--sw','1.6');b.root.style.setProperty('--bf','#2c2f38');b.root.style.setProperty('--bs-c','#0e0f12');b.root.style.setProperty('--wd','#8a8f99');b.root.style.setProperty('--bd-c','#9aa0ad');
+a.setArrows([{from:'e1',to:'g1'},{from:'f3',to:'e5',color:'#e5484d'}]);
+a.setLast('e4','e4');
+</script></body></html>

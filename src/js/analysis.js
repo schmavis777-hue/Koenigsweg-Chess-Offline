@@ -115,15 +115,15 @@
     var side = h('div', { class: 'gv-side panel' }, [
       this.summary(), this.graphEl, this.coachEl, this.pvEl,
       h('div', { class: 'ml-wrap' }, this.moveEl),
-      h('div', { class: 'nav' }, [
-        h('button', { class: 'nb', onclick: function () { self.go(0); } }, '⏮'), h('button', { class: 'nb', onclick: function () { self.go(self.ply - 1); } }, '◀'),
-        h('button', { class: 'nb', onclick: function () { self.go(self.ply + 1); } }, '▶'), h('button', { class: 'nb', onclick: function () { self.go(g.uci.length); } }, '⏭'),
-        h('button', { class: 'nb', title: 'Brett drehen', onclick: function () { self.board.flip(); } }, '⇅')]),
-      h('div', { class: 'controls' }, [
+      h('div', { class: 'nav an-nav' }, [
+        h('button', { class: 'nb', type: 'button', title: 'Zum Anfang', onclick: function () { self.go(0); } }, '⏮'), h('button', { class: 'nb', type: 'button', title: 'Ein Zug zurück (Pfeil links)', onclick: function () { self.go(self.ply - 1); } }, '◀'),
+        h('button', { class: 'nb main', type: 'button', title: 'Ein Zug vor (Pfeil rechts)', onclick: function () { self.go(self.ply + 1); } }, '▶'), h('button', { class: 'nb', type: 'button', title: 'Zum Ende', onclick: function () { self.go(g.uci.length); } }, '⏭'),
+        h('button', { class: 'nb', type: 'button', title: 'Brett drehen', onclick: function () { self.board.flip(); } }, '⇅')]),
+      h('div', { class: 'controls an-controls' }, [
         h('button', { class: 'btn', type: 'button', onclick: function () { self.nextMistake(); } }, [h('span', { class: 'ic', text: '⏭' }), h('span', { class: 'lb', text: 'Nächster Fehler' })]),
         h('button', { class: 'btn primary', type: 'button', onclick: function () { self.startRetry(); } }, [h('span', { class: 'ic', text: '🎯' }), h('span', { class: 'lb', text: 'Fehler üben' })]),
         h('button', { class: 'btn', type: 'button', onclick: function () { copy(self.rec.pgn); self.flash(T('PGN kopiert')); } }, [h('span', { class: 'ic', text: '⧉' }), h('span', { class: 'lb', text: 'PGN' })]),
-        h('button', { class: 'btn ghost', type: 'button', onclick: function () { self.destroy(); self.showSetup(); } }, [h('span', { class: 'ic', text: '☰' }), h('span', { class: 'lb', text: 'Andere Partie' })])])
+        h('button', { class: 'btn', type: 'button', onclick: function () { self.destroy(); self.showSetup(); } }, [h('span', { class: 'ic', text: '☰' }), h('span', { class: 'lb', text: 'Andere Partie' })])])
     ]);
     root.appendChild(side);
     host.appendChild(root);

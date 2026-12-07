@@ -7,13 +7,13 @@
 ## Features
 
 **Play**
-- Bots from about 250 to 3000 Elo, plus 14 character bots with their own playing styles and chat lines
+- 60 bots in five tiers like chess.com (Neu im Schach / Beginner, Intermediate, Advanced, Expert, Master: 150 to 3000 Elo) with filter chips, plus 18 character bots with their own playing styles and chat lines
 - Bullet, blitz and rapid time controls (or a custom time with increment, or no clock), premoves, legal-move hints, drag and drop
 - A training mode against the coach with adjustable Elo, hints and takebacks
 - Customizable boards (8 themes plus custom colors) and piece sets (6 sets plus custom colors)
 
 **Learn openings**
-- About 3,700 named lines (CC0 Lichess opening list) plus hand-written openings with move comments
+- About 12,900 named lines in roughly 490 opening cards (CC0 Lichess opening list merged with eco.json), plus hand-written openings with move comments
 - Learn (move by move with explanations), Practice (you play the line) and Deepen (random lines, streaks)
 - Search, ECO filter, and import of your own lines from PGN or move lists
 
@@ -104,13 +104,13 @@ src/js/data*.js        openings, bots, time controls (data_lichess.js is generat
 src/js/voice.js        voice clips, speech output, ElevenLabs cache and packs
 src/js/board.js        board, SVG pieces, drag and drop, premove, arrows
 src/js/game.js, openings.js, analysis.js, app.js    views
-tools/gen_lichess.js   regenerates the opening database from the Lichess TSV files
+tools/gen_lichess.js   regenerates the opening database from the Lichess TSV files (and optionally eco.json)
 build.js               bundles everything into dist/schach.html
 electron/main.js       desktop window
 tests/                 Node and Playwright tests
 ```
 
-Regenerate the opening data: clone [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), then run `node tools/gen_lichess.js <folder with a.tsv … e.tsv>`.
+Regenerate the opening data: clone [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), then run `node tools/gen_lichess.js <folder with a.tsv … e.tsv> [<folder with ecoA.json … ecoE.json>]`. The second folder is optional ([JeffML/eco.json](https://github.com/JeffML/eco.json), MIT).
 
 ## Tests
 ```bash
@@ -129,5 +129,5 @@ Some UI tests expect a local mock audio file at `/tmp/fake.wav`.
 - The coach personalities are original characters and do not imitate real people.
 
 ## Credits and license
-- Opening names and moves: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
+- Opening names and moves: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0) and [JeffML/eco.json](https://github.com/JeffML/eco.json) (MIT). See THIRD_PARTY_NOTICES.md.
 - `package.json` declares the MIT license. Add a `LICENSE` file if you want to publish it that way.

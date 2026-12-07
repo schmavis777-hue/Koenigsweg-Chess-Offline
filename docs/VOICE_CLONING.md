@@ -46,8 +46,8 @@ Everything the app generates is stored on your computer. There are two packs.
 **Word pack** (so the coach can say moves, numbers and names)
 Texts like "Knight takes bishop on f3" cannot be generated in advance as whole sentences. The word pack stores single words in your voice, and the app builds such sentences from them when it is offline.
 1. In the **Word pack** box choose a scope:
-   - **Basic**: moves, numbers, messages and interface text. About 800 words, about 4,000 characters.
-   - **Everything**: also opening names and move comments. About 3,000 words, about 20,000 characters.
+   - **Basic**: moves, numbers, messages and interface text. About 800–900 words, about 4,300–5,700 characters.
+   - **Everything**: also opening names and move comments. About 4,700–5,600 words, about 30,000–50,000 characters (check your ElevenLabs quota first).
 2. Click **⬇ Create word pack**. Start with Basic.
 
 Both packs use your ElevenLabs character quota. The numbers shown in the app are the ones to trust.

@@ -106,7 +106,7 @@
     var st = Store.get('playcfg', { bot: 'e1200', color: 'r', tc: { m: 10, i: 0 }, hints: true, takeback: true });
     var bot = D.bots.filter(function (b) { return b.id === st.bot; })[0] || D.bots[5];
     var sel = { bot: bot, color: st.color, tc: st.tc, hints: st.hints, takeback: st.takeback };
-    host.appendChild(h('div', { class: 'view-head' }, [h('h2', { text: 'Gegen Bots spielen' }), h('p', { text: 'Von 250 bis 3000 Elo, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.' })]));
+    host.appendChild(h('div', { class: 'view-head' }, [h('h2', { text: 'Gegen Bots spielen' }), h('p', { text: 'Von 150 bis 3000 Elo in fünf Stufen, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.' })]));
     var wrap = h('div', { class: 'play-wrap' });
     var left = h('div', { class: 'bots' }), right = h('div', { class: 'cfg panel' });
     var cardEls = {};
@@ -115,10 +115,32 @@
         G.GameView.avatar(b, 46), h('div', { class: 'bt' }, [h('div', { class: 'bn', text: L(b, 'name') }), h('div', { class: 'bb', text: L(b, 'bio') })]), h('div', { class: 'be', text: b.elo })]);
       cardEls[b.id] = el; return el;
     }
-    left.appendChild(h('h4', { class: 'grp', text: 'Elo-Stufen' }));
-    var g1 = h('div', { class: 'bgrid' }); D.bots.filter(function (b) { return b.kind === 'elo'; }).forEach(function (b) { g1.appendChild(botCard(b)); }); left.appendChild(g1);
-    left.appendChild(h('h4', { class: 'grp', text: 'Charakter-Bots' }));
-    var g2 = h('div', { class: 'bgrid' }); D.bots.filter(function (b) { return b.kind === 'char'; }).forEach(function (b) { g2.appendChild(botCard(b)); }); left.appendChild(g2);
+    /* Gruppen wie bei chess.com: nach Spielstärke geordnet, dazu die Charakter-Bots */
+    var GROUPS = [
+      { id: 'new', t: 'Neu im Schach', d: 'Du lernst gerade die Regeln. Die Bots machen viele Fehler.', min: 0, max: 700 },
+      { id: 'beg', t: 'Anfänger', d: 'Du kennst die Grundlagen und spielst gern Partien.', min: 800, max: 1200 },
+      { id: 'int', t: 'Fortgeschritten', d: 'Taktik und Eröffnungswissen werden wichtig.', min: 1300, max: 1700 },
+      { id: 'exp', t: 'Experte', d: 'Sichere Technik und kaum grobe Fehler.', min: 1800, max: 2300 },
+      { id: 'mas', t: 'Meister', d: 'Meisterstärke bis zur vollen Kraft der Engine.', min: 2400, max: 9999 }
+    ];
+    var grpFilter = 'all', sections = {};
+    var chips = h('div', { class: 'grp-chips' });
+    function chip(id, label) { var c = h('button', { class: 'chip' + (grpFilter === id ? ' on' : ''), type: 'button', 'data-g': id, onclick: function () { grpFilter = id; Object.keys(sections).forEach(function (k) { sections[k].hidden = !(id === 'all' || id === k); }); Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.getAttribute('data-g') === id); }); } }, label); return c; }
+    chips.appendChild(chip('all', 'Alle'));
+    GROUPS.concat([{ id: 'char', t: 'Charakter-Bots' }]).forEach(function (g) { chips.appendChild(chip(g.id, g.t)); });
+    left.appendChild(chips);
+    GROUPS.forEach(function (g) {
+      var list = D.bots.filter(function (b) { return b.kind === 'elo' && b.elo >= g.min && b.elo <= g.max; }); if (!list.length) return;
+      var sec = h('section', { class: 'bsec' }), lo = list[0].elo, hi = list[list.length - 1].elo;
+      sec.appendChild(h('div', { class: 'grp-h' }, [h('h4', { class: 'grp', text: g.t }), h('span', { class: 'grp-r', text: lo + ' – ' + hi + ' Elo' })]));
+      sec.appendChild(h('p', { class: 'grp-d', text: g.d }));
+      var gr = h('div', { class: 'bgrid' }); list.forEach(function (b) { gr.appendChild(botCard(b)); }); sec.appendChild(gr);
+      sections[g.id] = sec; left.appendChild(sec);
+    });
+    var csec = h('section', { class: 'bsec' }); csec.appendChild(h('div', { class: 'grp-h' }, [h('h4', { class: 'grp', text: 'Charakter-Bots' }), h('span', { class: 'grp-r', text: T('{n} Bots', { n: D.bots.filter(function (b) { return b.kind === 'char'; }).length }) })]));
+    csec.appendChild(h('p', { class: 'grp-d', text: 'Eigene Spielstile: Sie opfern, tauschen, schieben Randbauern oder spielen feste Eröffnungen.' }));
+    var g2 = h('div', { class: 'bgrid' }); D.bots.filter(function (b) { return b.kind === 'char'; }).forEach(function (b) { g2.appendChild(botCard(b)); }); csec.appendChild(g2);
+    sections.char = csec; left.appendChild(csec);
     var preview = h('div', { class: 'cfg-bot' }), colorSeg = h('div', { class: 'segs wide' }), tcBox = h('div', { class: 'tcs' });
     var hintsT = toggle('Tipps erlauben', sel.hints, function (v) { sel.hints = v; }), tbT = toggle('Zurücknehmen erlauben', sel.takeback, function (v) { sel.takeback = v; });
     function refresh() {

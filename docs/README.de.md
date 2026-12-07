@@ -21,7 +21,7 @@ Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf **We
 **Desktop-Fenster ohne .exe:** `STARTEN.bat`.
 
 ## Was drin ist
-- **Gegen Bots spielen**: 14 Elo-Stufen (250–3000) und 14 Charakter-Bots mit eigenem Stil
+- **Gegen Bots spielen**: 60 Bots in fünf Stufen wie bei chess.com (Neu im Schach, Anfänger, Fortgeschritten, Experte, Meister: 150–3000 Elo) mit Filter, dazu 18 Charakter-Bots mit eigenem Stil
   (z. B. Damen-Dieter, Randbauer Rudi, Opfer-Oskar, Gambit-Gerda, Hängende Hannah).
 - **Zeitmodi**: Bullet, Blitz, Schnellschach, eigene Zeit, mit Inkrement, oder ohne Uhr.
 - **Premove**, Zugziele beim Anklicken, Drag & Drop, Pfeile/Markierungen per Rechtsklick
@@ -29,7 +29,7 @@ Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf **We
 - **Training mit Coach**: Stärke frei von 400 bis 3000 Elo, Live-Bewertung jedes Zugs
   (Brillant, Großartig, Bester, Exzellent, Gut, Buchzug, Ungenauigkeit, Fehler, Verpasst, Patzer),
   Tipps, Zurücknehmen, dazu Endspiel-Stellungen (Matt mit Dame/Turm, Lucena, Opposition …).
-- **Eröffnungen**: 329 Karten mit rund 3.700 benannten Linien (Lichess-Liste, CC0) plus handgeschriebene Eröffnungen mit Zugkommentaren.
+- **Eröffnungen**: rund 490 Karten mit etwa 12.900 benannten Linien (Lichess-Liste, CC0, plus eco.json, MIT) plus handgeschriebene Eröffnungen mit Zugkommentaren.
   **Eigene Linien importieren**: Züge oder PGN einfügen (z. B. von lichess/chess.com), jede Partie wird eine Linie. Pro Eröffnung **Lernen**
   (Zug für Zug mit Erklärungen), **Üben** (du spielst die Linie), **Vertiefen** (zufällige Linien, Serien, Fehlerzähler). Der Fortschritt wird gespeichert.
 - **Partieanalyse**: Genauigkeit pro Spieler, Bewertungsgraph, Zugbewertungen mit Symbolen,
@@ -81,12 +81,12 @@ Eigene Eröffnung ergänzen: in `src/js/data.js` einen Eintrag kopieren, Züge i
   erreicht aber nicht Stockfish-Niveau.
 
 ## Eröffnungsdatenbank
-Zusätzlich zu den handgeschriebenen Eröffnungen mit Kommentaren sind rund 3.700 benannte Linien aus der freien Lichess-Eröffnungsliste
+Zusätzlich zu den handgeschriebenen Eröffnungen mit Kommentaren sind rund 12.900 benannte Linien aus der freien Lichess-Eröffnungsliste und eco.json
 (github.com/lichess-org/chess-openings, CC0) eingebaut: Sizilianisch ca. 400, Spanisch ca. 235, Französisch ca. 210, Caro-Kann ca. 110 Linien und so weiter.
 Große Familien haben zusätzlich eigene Karten für ihre Hauptvarianten (z. B. Caro-Kann: Vorstoß, Panov, Klassisch). In der Studienansicht gibt es eine Liniensuche,
 in der Auswahl einen ECO-Filter (A–E). Die Linien enden dort, wo die Datenbank aufhört (meist nach 5 bis 12 Zügen) und haben keine Zugkommentare.
 Tiefere Linien (20+ Züge, wie in Repertoire-Kursen) kannst du über „Eigene Linien importieren“ als PGN hinzufügen.
-Neu erzeugen: `node tools/gen_lichess.js <Ordner mit a.tsv … e.tsv>`.
+Neu erzeugen: `node tools/gen_lichess.js <Ordner mit a.tsv … e.tsv> [<Ordner mit ecoA.json … ecoE.json>]`.
 
 ## Abwechslung beim Coach
 Bewertungen und Meldungen werden aus Anfang, Kern und Schluss zusammengesetzt (pro Stil mehrere Hundert Kombinationen). Die App merkt sich die letzten 400 Sätze, auch nach einem Neustart, und wählt nur neue Sätze. Auch die Zugbeschreibungen haben mehrere Varianten. Ganz ohne Wiederholung geht es auf Dauer nicht, da die Menge der Texte endlich ist; Kommentare zu festen Zügen in den Eröffnungen sind fest und erscheinen bei jedem Üben desselben Zuges gleich.

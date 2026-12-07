@@ -126,6 +126,12 @@
     '{n} Wörter, etwa {c} Zeichen. Bereits gespeicherte Wörter werden übersprungen. Offline setzt die App Sätze aus diesen Wörtern zusammen; das klingt etwas abgehackter als ein ganzer Satz.': '{n} words, about {c} characters. Words that are already stored are skipped. Offline the app builds sentences from these words; this sounds a bit choppier than a whole sentence.',
     'Texte mit Zügen, Zahlen oder Namen (zum Beispiel „Springer schlägt Läufer auf f3“) lassen sich nicht vorab als ganze Sätze erzeugen. Deshalb speichert die App die einzelnen Wörter in deiner Stimme und setzt die Sätze offline daraus zusammen.': 'Texts with moves, numbers or names (for example “knight takes bishop on f3”) cannot be generated in advance as whole sentences. So the app stores the individual words in your voice and builds the sentences from them offline.',
     'Ausdruck': 'Expression', 'Ruhig und gleichmäßig': 'Calm and even', 'Natürlich (empfohlen)': 'Natural (recommended)', 'Lebhaft und ausdrucksstark': 'Lively and expressive',
+    'Neu im Schach': 'New to Chess', 'Anfänger': 'Beginner', 'Fortgeschritten': 'Intermediate', 'Experte': 'Expert', 'Meister': 'Master', 'Alle': 'All',
+    'Du lernst gerade die Regeln. Die Bots machen viele Fehler.': 'You are just learning the rules. These bots make many mistakes.', 'Du kennst die Grundlagen und spielst gern Partien.': 'You know the basics and enjoy playing games.',
+    'Taktik und Eröffnungswissen werden wichtig.': 'Tactics and opening knowledge start to matter.', 'Sichere Technik und kaum grobe Fehler.': 'Secure technique and hardly any gross errors.', 'Meisterstärke bis zur vollen Kraft der Engine.': 'Master strength up to the full power of the engine.',
+    'Eigene Spielstile: Sie opfern, tauschen, schieben Randbauern oder spielen feste Eröffnungen.': 'Their own playing styles: they sacrifice, trade, push edge pawns or play fixed openings.', '{n} Bots': '{n} bots',
+    'Von 150 bis 3000 Elo in fünf Stufen, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.': 'From 150 to 3000 Elo in five tiers, plus character bots with their own style. The Elo values are estimates from the built-in engine.',
+    'Zum Anfang': 'To the start', 'Ein Zug zurück (Pfeil links)': 'One move back (left arrow)', 'Ein Zug vor (Pfeil rechts)': 'One move forward (right arrow)', 'Zum Ende': 'To the end',
     'Linie suchen … ({n} Linien)': 'Search lines … ({n} lines)', 'Alle ECO': 'All ECO'
   });
 })(typeof globalThis !== 'undefined' ? globalThis : self);
