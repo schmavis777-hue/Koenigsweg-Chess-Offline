@@ -66,17 +66,37 @@
   var KEYG = { ok: ['P', 1, 1], no: ['N', 1, 1], draw: ['P', 1, 0], greet: ['P', 1, 0], start: ['P', 1, 0], win: ['S', 1, 1], clean: ['S', 1, 1], lose: ['N', 1, 1] };   /* [Gruppe, Anfang, Schluss] */
 
   /* Gedächtnis: zuletzt gesagte Sätze und Bausteine (bleibt auch nach Neustart erhalten) */
-  var KEY = 'kw_coach_recent', mem = { s: [], p: [] };
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.s) mem = o; } } catch (e) { }
+  var KEY = 'kw_coach_recent', mem = { s: [], p: [], b: {}, st: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.s) { mem = o; mem.b = mem.b || {}; mem.st = mem.st || []; } } } catch (e) { }
   function hash(s) { var x = 5381, i; for (i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return x; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { } }
   function seenS(t) { return mem.s.indexOf(hash(t)) >= 0; }
-  function remember(t, parts) { mem.s.push(hash(t)); if (mem.s.length > 400) mem.s.shift(); (parts || []).forEach(function (p) { mem.p.push(hash(p)); }); if (mem.p.length > 40) mem.p.splice(0, mem.p.length - 40); save(); }
+  function remember(t, parts) { mem.s.push(hash(t)); if (mem.s.length > 1500) mem.s.shift(); (parts || []).forEach(function (p) { mem.p.push(hash(p)); }); if (mem.p.length > 40) mem.p.splice(0, mem.p.length - 40); save(); }
   function rnd(a) { return a[(Math.random() * a.length) | 0]; }
   function fresh(a) {   /* Baustein, der nicht zu den letzten gehört */
     var f = a.filter(function (x) { return mem.p.indexOf(hash(x)) < 0; }); return rnd(f.length ? f : a);
   }
   function lc() { return C.lang(); }
+  /* Beutel-Ziehung (Humor-Coach): jeder Baustein kommt erst wieder, wenn alle anderen einmal dran waren; bleibt nach Neustart erhalten */
+  function draw(id, arr) {
+    var used = mem.b[id] || (mem.b[id] = []), un = arr.filter(function (x) { return used.indexOf(hash(x)) < 0; });
+    if (!un.length) { var last = used.length ? used[used.length - 1] : null; used = mem.b[id] = last == null ? [] : [last]; un = arr.filter(function (x) { return used.indexOf(hash(x)) < 0; }); if (!un.length) un = arr; }
+    var x = rnd(un); used.push(hash(x)); return x;
+  }
+  function startKey(t) { return hash(String(t).split(/\s+/).slice(0, 2).join(' ').toLowerCase().replace(/[^a-zäöüß ]/g, '')); }
+  function humorPools(g) { var X = G.HUMOR_X && G.HUMOR_X[lc()]; return X; }
+  function humorCompose(g, kind, key, name, k) {
+    var X = humorPools(g), L = lc(), base = pools('humor', g), best = null, t, n = 0;
+    var oAll = base.o.concat(X.o[g]), tAll = base.t.concat(X.t[g]), cAll = kind === 'fb' ? X.fb[key] : X.msg[key];
+    while (n++ < 30) {
+      var o = draw('o:' + L + g, oAll), c = draw('c:' + L + kind + key, cAll).replace('{n}', name || 'Coach').replace('{k}', k != null ? k : ''), useT = Math.random() < 0.7, tl = useT ? draw('t:' + L + g, tAll) : '';
+      t = [o, c, tl].filter(Boolean).join(' ');
+      if (mem.st.indexOf(startKey(t)) < 0 && !seenS(t)) { best = t; break; }
+      if (!best) best = t;
+    }
+    mem.st.push(startKey(best)); if (mem.st.length > 60) mem.st.shift();
+    mem.s.push(hash(best)); if (mem.s.length > 1500) mem.s.shift(); save(); return best;
+  }
   function pools(persona, g) { var p = V[persona] || V.warm; return (p[lc()] || p.de)[g]; }
 
   /* Satz zusammensetzen: [Anfang] Kern [Schluss] – bis ein noch nicht gesagter Satz entsteht */
@@ -96,17 +116,21 @@
   var feedback0 = C.feedback, msg0 = C.msg, allLines0 = C.allLines;
   C.feedback = function (persona, cls) {
     var g = GRP[cls]; if (!g) return feedback0(persona, cls);
+    if (persona === 'humor' && G.HUMOR_X) return humorCompose(g, 'fb', cls);
     return compose(persona, g, function () { return feedback0(persona, cls); }, true, true);
   };
   C.msg = function (persona, key, name, k) {
     var kg = KEYG[key]; if (!kg) return msg0(persona, key, name, k);
+    if (persona === 'humor' && G.HUMOR_X && G.HUMOR_X[lc()].msg[key]) return humorCompose(kg[0], 'msg', key, name, k);
     return compose(persona, kg[0], function () { return msg0(persona, key, name, k); }, !!kg[1], !!kg[2]);
   };
   /* Alle festen Bausteine für das Offline-Stimmpaket */
   C.allLines = function (persona, lcode, name) {
     var out = allLines0(persona, lcode, name), p = (V[persona] || V.warm), t = p[lcode] || p.de;
     ['S', 'P', 'N'].forEach(function (g) { out = out.concat(t[g].o, t[g].t); });
+    var X = persona === 'humor' && G.HUMOR_X && G.HUMOR_X[lcode];
+    if (X) ['S', 'P', 'N'].forEach(function (g) { out = out.concat(X.o[g], X.t[g]); }), Object.keys(X.fb).forEach(function (c) { out = out.concat(X.fb[c]); }), Object.keys(X.msg).forEach(function (c) { out = out.concat(X.msg[c].map(function (x) { return x.replace('{n}', name || 'Coach').replace('{k}', '3'); })); });
     return out;
   };
-  C.recentReset = function () { mem = { s: [], p: [] }; save(); };
+  C.recentReset = function () { mem = { s: [], p: [], b: {}, st: [] }; save(); };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

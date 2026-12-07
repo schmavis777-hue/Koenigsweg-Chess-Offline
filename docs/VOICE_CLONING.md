@@ -46,8 +46,8 @@ Everything the app generates is stored on your computer. There are two packs.
 **Word pack** (so the coach can say moves, numbers and names)
 Texts like "Knight takes bishop on f3" cannot be generated in advance as whole sentences. The word pack stores single words in your voice, and the app builds such sentences from them when it is offline.
 1. In the **Word pack** box choose a scope:
-   - **Basic**: moves, numbers, messages and interface text. About 800–900 words, about 4,300–5,700 characters.
-   - **Everything**: also opening names and move comments. About 4,700–5,600 words, about 30,000–50,000 characters (check your ElevenLabs quota first).
+   - **Basic**: moves, numbers, messages and interface text. About 850–1,400 words, about 4,400–9,000 characters (the humorous coach is the largest).
+   - **Everything**: also opening names, move comments, all coaches and all bot names. About 5,600–6,700 words, about 35,000–58,000 characters (check your ElevenLabs quota first). Choose this one if you want the coach to be able to say everything offline.
 2. Click **⬇ Create word pack**. Start with Basic.
 
 Both packs use your ElevenLabs character quota. The numbers shown in the app are the ones to trust.
@@ -56,7 +56,7 @@ Both packs use your ElevenLabs character quota. The numbers shown in the app are
 1. A stored sentence in your voice (best quality).
 2. If it is not stored and you are online: the app generates the sentence, stores it, and plays it.
 3. If you are offline: the app builds the sentence from stored words (a bit choppier).
-4. If a word is missing: the Windows system voice reads the sentence.
+4. If a word is missing: by default (setting **Never use the Windows voice**) the app skips only that word and still plays the rest in your voice. If nothing of the sentence is stored, it stays silent and shows a hint. Turn the setting off if you prefer the Windows voice as a fallback.
 
 ## Optional: your own clips
 Under **Settings → Coach → Coach voice → Own clips** you can record or upload audio for special moments: sacrifices per piece ("He sacrificed the rook!"), hung queen or rook, brilliant, great, mistake, blunder, miss, win, loss and draw. Clips have priority over the speech output and can be switched on and off separately ("Use own clips").

@@ -31,6 +31,7 @@
 
 **Voice**
 - Offline speech through the system voice
+- The humorous coach draws from large phrase pools and never repeats a sentence or a sentence opening until a whole pool has been used once (state is kept across restarts)
 - Optional ElevenLabs integration with your own cloned voice, with sentence and word packs that are generated once online and then played offline
 - Record or upload your own clips for sacrifices, brilliant moves, blunders and results
 

@@ -177,14 +177,14 @@
     }).catch(function () { cb(null); });
   }
   /* Satz aus gespeicherten Wörtern zusammensetzen; cb(true) wenn komplett abgespielt, cb(false) wenn Wörter fehlen */
-  function stitch(sentence, tok, cb) {
-    var ws = words(sentence); if (!ws.length) return cb(false);
-    var got = [], i = 0;
+  function stitch(sentence, tok, cb, partial) {
+    var ws = words(sentence), miss = 0; if (!ws.length) return cb(false);
+    var got = [], gws = [], i = 0;
     (function load() {
       if (tok !== speakTok) return;
-      if (i >= ws.length) return play();
+      if (i >= ws.length) { if (!got.length) return cb(false); V.missed = miss; return play(); }
       var k = wKey(ws[i].w);
-      ttsGet(k, function (blob) { if (!blob) return cb(false); trimmed(k, blob, function (b) { if (!b) return cb(false); got.push(b); i++; load(); }); });
+      ttsGet(k, function (blob) { if (!blob) { if (!partial) return cb(false); miss++; i++; return load(); } trimmed(k, blob, function (b) { if (!b) { if (!partial) return cb(false); miss++; i++; return load(); } got.push(b); gws.push(ws[i]); i++; load(); }); });
     })();
     function play() {
       if (tok !== speakTok) return;
@@ -194,7 +194,7 @@
       got.forEach(function (b, j) {
         var src = a.createBufferSource(), gg = a.createGain(), f = Math.min(0.012, b.d / 3); src.buffer = b.buf; src.connect(gg); gg.connect(g);
         gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(1, t + f); gg.gain.setValueAtTime(1, t + b.d - f); gg.gain.linearRampToValueAtTime(0, t + b.d);
-        src.start(t, b.s, b.d); stitchSrc.push(src); t += b.d + ws[j].p;
+        src.start(t, b.s, b.d); stitchSrc.push(src); t += b.d + gws[j].p;
       });
       setTimeout(function () { if (tok === speakTok) cb(true); }, Math.max(50, (t - a.currentTime) * 1000));
     }
@@ -211,7 +211,8 @@
       var ch = parts[i++], key = ttsKey(ch);
       var fallback = function (err) {
         V.err = err || V.err;
-        stitch(ch, tok, function (ok) { if (tok !== speakTok) return; if (ok) { V.via = 'words'; next(); } else { V.via = 'system'; sysSpeak(ch, function () { if (tok === speakTok) next(); }); } });
+        var noSys = V.cfg.noSys !== false;
+        stitch(ch, tok, function (ok) { if (tok !== speakTok) return; if (ok) { V.via = 'words'; next(); } else if (noSys) { V.via = 'none'; V.err = T('Offline: Dieser Satz fehlt im Wortpaket. Erzeuge das Wortpaket (Alles), dann sagt der Coach alles in deiner Stimme.'); next(); } else { V.via = 'system'; sysSpeak(ch, function () { if (tok === speakTok) next(); }); } }, noSys);
       };
       ttsGet(key, function (blob) {
         if (tok !== speakTok) return;
@@ -266,6 +267,9 @@
       for (var n = 1; n <= 60; n++) add(String(n));
       /* Texte des Coaches: feste Sätze + zusammengesetzte Zugbeschreibungen */
       (C.allLines ? C.allLines(persona, lc, 'Coach') : []).forEach(add);
+      if (scope === 'full' && C.PERSONA_ORDER) C.PERSONA_ORDER.forEach(function (pid) { try { C.allLines(pid, lc, 'Coach').forEach(add); } catch (e) { } });
+      if (scope === 'full') for (var n2 = 61; n2 <= 150; n2++) add(String(n2));
+      if (scope === 'full' && D && D.bots) D.bots.forEach(function (b) { add(lc === 'en' ? (b.name_en || b.name) : b.name); add(lc === 'en' ? (b.bio_en || b.bio) : b.bio); });
       var cases = [{ piece: 'p', from: 'e2', to: 'e4' }, { piece: 'n', from: 'g1', to: 'f3' }, { piece: 'b', from: 'f1', to: 'c4' }, { piece: 'r', from: 'a1', to: 'd1' }, { piece: 'q', from: 'd1', to: 'h5' }, { piece: 'k', from: 'e1', to: 'f1' },
         { piece: 'p', from: 'a3', to: 'a4' }, { piece: 'n', from: 'c3', to: 'd5', captured: 'p' }, { piece: 'q', from: 'd1', to: 'd8', captured: 'q', check: true }, { piece: 'k', castle: 'k', from: 'e1', to: 'g1' }, { piece: 'p', from: 'e7', to: 'e8', promo: 'q' }];
       cases.forEach(function (mo) { for (var i = 0; i < 25; i++) { add(C.describeMove(mo, i % 2 ? 20 : 4)); } });
@@ -349,7 +353,7 @@
         var wScope = 'basic', wStat = h('div', { class: 'pk-s', text: '' }), wBar = h('div', { class: 'pk-bar' }, h('i')), wMsg = h('div', { class: 'err', text: '' }), wInfo = h('p', { class: 'hint', text: '' });
         var wList = [], wRefresh = function () { ttsCountWords(function (n) { wStat.textContent = T('Gespeicherte Wörter: {n}', { n: n }); }); };
         var wCalc = function () { wList = wordList(S.coach.persona, lc, wScope); var ch = wList.reduce(function (a, w) { return a + w.length; }, 0); wInfo.textContent = T('{n} Wörter, etwa {c} Zeichen. Bereits gespeicherte Wörter werden übersprungen. Offline setzt die App Sätze aus diesen Wörtern zusammen; das klingt etwas abgehackter als ein ganzer Satz.', { n: wList.length, c: ch }); };
-        var wSel = h('select', { class: 'txt' }); [['basic', 'Basis: Züge, Zahlen, Meldungen, Oberfläche'], ['full', 'Alles: zusätzlich Eröffnungsnamen und Zugkommentare']].forEach(function (m) { wSel.appendChild(h('option', { value: m[0] }, m[1])); });
+        var wSel = h('select', { class: 'txt' }); [['basic', 'Basis: Züge, Zahlen, Meldungen, Oberfläche'], ['full', 'Alles: zusätzlich Eröffnungsnamen, Zugkommentare, alle Coaches und Bots']].forEach(function (m) { wSel.appendChild(h('option', { value: m[0] }, m[1])); });
         wSel.addEventListener('change', function () { wScope = wSel.value; wCalc(); });
         var wCancel = h('button', { class: 'btn sm ghost', type: 'button', hidden: true, onclick: function () { pack.cancel = true; } }, 'Stoppen');
         var wRun = h('button', { class: 'btn sm primary', type: 'button', onclick: function () {
@@ -366,6 +370,7 @@
           h('p', { class: 'hint', text: T('Texte mit Zügen, Zahlen oder Namen (zum Beispiel „Springer schlägt Läufer auf f3“) lassen sich nicht vorab als ganze Sätze erzeugen. Deshalb speichert die App die einzelnen Wörter in deiner Stimme und setzt die Sätze offline daraus zusammen.') }),
           wSel, wInfo, h('div', { class: 'tts-t' }, [wRun, wCancel]), wBar, wStat, wMsg]));
       }
+      if (tc.mode === 'eleven') card.appendChild(toggle('Nie die Windows-Stimme verwenden (nur deine Stimme)', tc.noSys !== false, function (v) { tc.noSys = v; save(); }));
       if (tc.mode !== 'off') {
         var errEl = h('div', { class: 'err', text: '' });
         card.appendChild(h('div', { class: 'tts-t' }, [h('button', { class: 'btn sm', type: 'button', onclick: function () {
