@@ -5,6 +5,8 @@
     'Königsweg – Schach offline': 'Königsweg – Offline Chess',
     'Gegen Bots spielen': 'Play vs Bots', 'Training mit Coach': 'Coach Training', 'Eröffnungen': 'Openings', 'Partieanalyse': 'Game Analysis', 'Einstellungen': 'Settings',
     'Deutsch': 'Deutsch', 'English': 'English', 'Königsweg': 'Königsweg', 'Schach offline': 'Offline chess',
+    'Desktop-Version holen': 'Get the desktop version',
+    'Desktop-Version (Windows) auf GitHub holen': 'Get the Windows desktop version on GitHub',
     'Alles kostenlos · komplett offline': 'Free · fully offline',
     'Von 250 bis 3000 Elo, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.': 'From 250 to 3000 Elo, plus character bots with their own style. Elo values are estimates of the built-in engine.',
     'Elo-Stufen': 'Elo levels', 'Charakter-Bots': 'Character bots',

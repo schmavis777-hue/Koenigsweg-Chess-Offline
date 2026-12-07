@@ -408,7 +408,7 @@
       var brand = h('div', { class: 'brand' }, [h('div', { class: 'logo', html: LOGO }),
         h('div', {}, [h('div', { class: 'bn1', text: 'Königsweg' }), h('div', { class: 'bn2', text: 'Schach offline' })])]);
       var main = App.host = h('main', { class: 'main' });
-      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
+      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
       app.appendChild(main);
     };
     App.shell();

@@ -236,6 +236,7 @@ button{cursor:pointer}
 .an-coach{flex:0 0 auto}.an-nav,.an-controls{flex:0 0 auto}.ml-wrap{min-height:72px}
 .gv-side{overflow-y:auto}.gv-side .ml-wrap{min-height:150px;flex:0 0 auto}.gv-side .movelist.big{max-height:190px;overflow-y:auto}
 .gv-side .an-nav{position:sticky;bottom:0;z-index:3;background:#161b26;padding:8px 0 6px;box-shadow:0 -8px 12px #161b26}
+.get-desktop{margin:auto 0 0;display:flex;align-items:center;gap:8px;justify-content:center;padding:11px 12px;border-radius:12px;background:linear-gradient(#f3c85a,#d9a62e);color:#1b1405;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid #b88a1c}.get-desktop:hover{filter:brightness(1.08)}.get-desktop+.side-foot{margin-top:6px}.in-game .get-desktop span:not(.ni){display:none}@media (max-width:760px){.get-desktop span:not(.ni){display:none}}
 </style></head>
 <body><div id="app"></div>
 <script type="text/plain" id="worker-src">/* Königsweg – Schachregeln (0x88). Läuft im Hauptthread und im Worker. */
@@ -1239,6 +1240,8 @@ self.onmessage = function (e) {
     'Königsweg – Schach offline': 'Königsweg – Offline Chess',
     'Gegen Bots spielen': 'Play vs Bots', 'Training mit Coach': 'Coach Training', 'Eröffnungen': 'Openings', 'Partieanalyse': 'Game Analysis', 'Einstellungen': 'Settings',
     'Deutsch': 'Deutsch', 'English': 'English', 'Königsweg': 'Königsweg', 'Schach offline': 'Offline chess',
+    'Desktop-Version holen': 'Get the desktop version',
+    'Desktop-Version (Windows) auf GitHub holen': 'Get the Windows desktop version on GitHub',
     'Alles kostenlos · komplett offline': 'Free · fully offline',
     'Von 250 bis 3000 Elo, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.': 'From 250 to 3000 Elo, plus character bots with their own style. Elo values are estimates of the built-in engine.',
     'Elo-Stufen': 'Elo levels', 'Charakter-Bots': 'Character bots',
@@ -6039,7 +6042,7 @@ self.onmessage = function (e) {
       var brand = h('div', { class: 'brand' }, [h('div', { class: 'logo', html: LOGO }),
         h('div', {}, [h('div', { class: 'bn1', text: 'Königsweg' }), h('div', { class: 'bn2', text: 'Schach offline' })])]);
       var main = App.host = h('main', { class: 'main' });
-      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
+      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
       app.appendChild(main);
     };
     App.shell();
