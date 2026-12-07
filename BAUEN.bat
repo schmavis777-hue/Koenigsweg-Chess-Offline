@@ -10,6 +10,9 @@ if errorlevel 1 (
 echo [1/2] Abhaengigkeiten installieren ^(einmalig, braucht Internet^) ...
 call npm install
 if errorlevel 1 goto fehler
+echo Sicherheitsupdates der Abhaengigkeiten installieren ^(npm audit fix --force^) ...
+call npm audit fix --force
+rem Fehler hier sind nicht schlimm, das Bauen geht trotzdem weiter.
 echo [2/2] .exe bauen ...
 call npm run dist
 if errorlevel 1 goto fehler

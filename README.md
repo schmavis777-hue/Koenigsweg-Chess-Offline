@@ -49,7 +49,7 @@ You do **not** need Git, Python, Visual Studio or an account of any kind.
 1. **Install Node.js.** Download the **LTS** version from [nodejs.org](https://nodejs.org), run the installer and keep clicking "Next" with the default settings. Restart the PC if the installer asks for it.
 2. **Download the app.** On this page click the green **Code** button, then **Download ZIP**.
 3. **Extract the ZIP.** Right-click the file, choose **Extract All…**, and put the folder somewhere simple such as `C:\Koenigsweg`. Do not run it from inside the ZIP file.
-4. **Build it.** Open the extracted folder and double-click **`BAUEN.bat`**. A black window opens and installs the tools and builds the app. Wait until it says "Fertig" (done). Do not close the window before that.
+4. **Build it.** Open the extracted folder and double-click **`BAUEN.bat`**. A black window opens, installs the tools (including `npm audit fix --force` for security updates) and builds the app. Wait until it says "Fertig" (done). Do not close the window before that.
 5. **Install or start it.** A folder named **`release`** opens automatically. It contains:
    - `Koenigsweg-Setup-1.0.0.exe`: the **installer**. Double-click it to install the app with a Start menu and desktop shortcut.
    - `Koenigsweg-Portable-1.0.0.exe`: the **portable version**. It needs no installation, just double-click it. You can also copy it to a USB stick.
