@@ -17,4 +17,6 @@ const html = `<!doctype html>
 </body></html>`;
 fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'dist', 'schach.html'), html);
+fs.mkdirSync(path.join(__dirname, 'web'), { recursive: true });
+fs.writeFileSync(path.join(__dirname, 'web', 'index.html'), html);
 console.log('dist/schach.html', (html.length / 1024).toFixed(0) + ' KB');
