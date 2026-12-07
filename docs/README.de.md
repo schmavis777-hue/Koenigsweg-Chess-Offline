@@ -2,6 +2,8 @@
 
 Eine eigenständige Schach-App ohne Internet, ohne Konto, ohne Abo. Alles läuft lokal auf deinem Computer.
 
+**Im Browser ausprobieren:** https://koenigswegchess.netlify.app (ohne Installation). Die Desktop-Version baust du wie unten beschrieben.
+
 ## Installieren (Windows) – Schritt für Schritt
 Es gibt keinen fertigen Installer im Repository. Du baust ihn einmal selbst per Doppelklick (ca. 5 bis 10 Minuten).
 

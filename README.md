@@ -2,6 +2,8 @@
 
 **Königsweg** is an offline-first chess app built with vanilla JavaScript and Electron. It bundles into a single HTML file or a Windows `.exe`, and needs no account or server.
 
+**Try it in the browser:** https://koenigswegchess.netlify.app (the same app as a web page, no install). For the Windows desktop version, follow the install guide below.
+
 > Deutsche Kurzanleitung: [docs/README.de.md](docs/README.de.md)
 
 ## Features
@@ -100,6 +102,7 @@ src/js/core.js         chess rules (0x88, perft-tested)
 src/js/engine.js       search (alpha-beta, TT, LMR, null move), Elo scaling, bot styles
 src/js/coach.js        move classification, accuracy, coach texts
 src/js/coach_var.js    phrase variety and no-repeat memory
+web/index.html         the same app as a single page, published at koenigswegchess.netlify.app (rebuilt by `node build.js`)
 src/js/data*.js        openings, bots, time controls (data_lichess.js is generated)
 src/js/voice.js        voice clips, speech output, ElevenLabs cache and packs
 src/js/board.js        board, SVG pieces, drag and drop, premove, arrows
