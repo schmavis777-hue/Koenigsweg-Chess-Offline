@@ -2,3 +2,7 @@ node_modules/
 release/
 *.png.tmp
 .DS_Store
+app-android/node_modules/
+app-android/android/
+app-android/www/
+Koenigsweg-Android.apk

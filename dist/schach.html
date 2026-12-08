@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; worker-src blob:; script-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src https://api.elevenlabs.io">
 <title>Königsweg – Schach offline</title>
 <style>.bd{position:relative;width:var(--bs,560px);height:var(--bs,560px);user-select:none;-webkit-user-select:none;touch-action:none;border-radius:8px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04);cursor:pointer;
@@ -237,6 +238,43 @@ button{cursor:pointer}
 .gv-side{overflow-y:auto}.gv-side .ml-wrap{min-height:150px;flex:0 0 auto}.gv-side .movelist.big{max-height:190px;overflow-y:auto}
 .gv-side .an-nav{position:sticky;bottom:0;z-index:3;background:#161b26;padding:8px 0 6px;box-shadow:0 -8px 12px #161b26}
 .get-desktop{margin:auto 0 0;display:flex;align-items:center;gap:8px;justify-content:center;padding:11px 12px;border-radius:12px;background:linear-gradient(#f3c85a,#d9a62e);color:#1b1405;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid #b88a1c}.get-desktop:hover{filter:brightness(1.08)}.get-desktop+.side-foot{margin-top:6px}.in-game .get-desktop span:not(.ni){display:none}@media (max-width:760px){.get-desktop span:not(.ni){display:none}}
+/* ===== Handy-Oberfläche (Hochformat): untere Tab-Leiste, Brett über volle Breite ===== */
+.ns{display:none}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+@media (max-width:760px){
+ body{font-size:15px}
+ #app{flex-direction:column;height:100vh;height:100dvh}
+ .side,.in-game .side{order:2;width:100%;flex:none;flex-direction:row;align-items:stretch;padding:5px 6px calc(5px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#14171c;z-index:5}
+ .brand,.in-game .brand,.lang-sw,.in-game .lang-sw,.side-foot,.in-game .side-foot,.get-desktop{display:none!important}
+ .nav-list{flex-direction:row;flex:1;gap:2px;width:100%}
+ .nav-i,.in-game .nav-i{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:1px;padding:5px 2px;min-height:52px;border-radius:12px;text-align:center;box-shadow:none}
+ .nav-i.on,.in-game .nav-i.on{box-shadow:inset 0 2px 0 var(--acc);background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(217,164,65,.04))}
+ .nav-i .ni{font-size:20px;width:auto;line-height:1.1}
+ .side .nav-i span.nl,.in-game .side .nav-i span.nl{display:none!important}
+ .side .nav-i span.ns,.in-game .side .nav-i span.ns{display:block!important;font-size:10.5px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .main,.in-game .main{padding:calc(12px + env(safe-area-inset-top)) 12px 16px;-webkit-overflow-scrolling:touch}
+ .in-game .main{padding:calc(6px + env(safe-area-inset-top)) 8px 14px}
+ .view-head h2{font-size:24px}.view-head p{margin-bottom:14px;font-size:14px}
+ .card{padding:14px}
+ .btn{min-height:42px}.btn.sm{min-height:36px}
+ input,select,textarea{font-size:16px}
+ .gv{display:block;min-height:0;--bs:min(calc(100vw - 46px),calc(100dvh - 300px))}
+ .gv-left{gap:6px;justify-content:center}
+ .evalbar{width:18px;margin-top:46px}
+ .pbar{height:46px}.clock{font-size:18px;min-width:76px;padding:6px 9px}
+ .gv-side,.study .gv-side,.analysis .gv-side{height:auto;min-height:0;max-height:none;overflow:visible;margin-top:10px;padding:12px}
+ .gv-side .movelist.big{max-height:130px}.gv-side .ml-wrap{min-height:0}
+ .gv-side .an-nav{bottom:-16px}
+ .analysis .gv-left{position:sticky;top:-6px;z-index:4;background:var(--bg);padding:6px 0}
+ .an-nav .nb{height:46px}
+ .gv-side .controls{gap:6px}.gv-side .controls .btn{padding:6px 8px;font-size:13px;flex:1 1 auto;white-space:nowrap}
+ .gv-side .chat,.gv-side .chat-box{min-height:0}
+ .grp-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.grp-chips .chip{flex:none}
+ .segs{max-width:100%;overflow-x:auto}
+ .bgrid,.op-grid,.presets,.presets-coach,.set-grid,.set-grid.one,.play-wrap,.train-wrap{grid-template-columns:minmax(0,1fr)}
+ .play-wrap .cfg{order:-1}
+}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a303a;color:#fff;padding:10px 16px;border-radius:99px;border:1px solid #3b4350;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.5);font-size:14px;transition:opacity .4s;max-width:90vw;text-align:center}.toast.out{opacity:0}
 </style></head>
 <body><div id="app"></div>
 <script type="text/plain" id="worker-src">/* Königsweg – Schachregeln (0x88). Läuft im Hauptthread und im Worker. */
@@ -1245,6 +1283,8 @@ self.onmessage = function (e) {
     'Nie die Windows-Stimme verwenden (nur deine Stimme)': 'Never use the Windows voice (only your voice)',
     'Offline: Dieser Satz fehlt im Wortpaket. Erzeuge das Wortpaket (Alles), dann sagt der Coach alles in deiner Stimme.': 'Offline: this sentence is missing from the word pack. Create the word pack (Everything) and the coach can say everything in your voice.',
     'Alles: zusätzlich Eröffnungsnamen, Zugkommentare, alle Coaches und Bots': 'Everything: also opening names, move comments, all coaches and bots',
+    'Spielen': 'Play', 'Training': 'Training', 'Optionen': 'Settings',
+    'Zum Verlassen unten „Zurück zum Menü“ nutzen': 'To leave, use “Back to menu” below', 'Nochmal drücken zum Beenden': 'Press again to exit',
     'Alles kostenlos · komplett offline': 'Free · fully offline',
     'Von 250 bis 3000 Elo, dazu Charakter-Bots mit eigenem Stil. Die Elo-Angaben sind Schätzwerte der eingebauten Engine.': 'From 250 to 3000 Elo, plus character bots with their own style. Elo values are estimates of the built-in engine.',
     'Elo-Stufen': 'Elo levels', 'Charakter-Bots': 'Character bots',
@@ -5826,8 +5866,8 @@ self.onmessage = function (e) {
 
   /* ---------- Navigation ---------- */
   var NAV = [
-    ['play', '♟', 'Gegen Bots spielen'], ['train', '🎓', 'Training mit Coach'], ['openings', '📖', 'Eröffnungen'],
-    ['analysis', '🔍', 'Partieanalyse'], ['settings', '⚙', 'Einstellungen']
+    ['play', '♟', 'Gegen Bots spielen', 'Spielen'], ['train', '🎓', 'Training mit Coach', 'Training'], ['openings', '📖', 'Eröffnungen', 'Eröffnungen'],
+    ['analysis', '🔍', 'Partieanalyse', 'Analyse'], ['settings', '⚙', 'Einstellungen', 'Optionen']
   ];
   App.go = function (view, params) {
     if (App.cur && App.cur.destroy) { try { App.cur.destroy(); } catch (e) { } }
@@ -6142,16 +6182,29 @@ self.onmessage = function (e) {
     App.shell = function () {
       var app = document.getElementById('app'); app.innerHTML = '';
       App.nav = h('nav', { class: 'nav-list' });
-      NAV.forEach(function (n) { App.nav.appendChild(h('button', { class: 'nav-i' + (App.view === n[0] ? ' on' : ''), type: 'button', 'data-v': n[0], onclick: function () { App.go(n[0]); } }, [h('span', { class: 'ni', text: n[1] }), h('span', { text: n[2] })])); });
+      NAV.forEach(function (n) { App.nav.appendChild(h('button', { class: 'nav-i' + (App.view === n[0] ? ' on' : ''), type: 'button', 'data-v': n[0], onclick: function () { App.go(n[0]); } }, [h('span', { class: 'ni', text: n[1] }), h('span', { class: 'nl', text: n[2] }), h('span', { class: 'ns', text: n[3] })])); });
       var lg = h('div', { class: 'lang-sw' });
       [['de', 'DE'], ['en', 'EN']].forEach(function (l) { lg.appendChild(h('button', { class: 'lg' + (App.settings.lang === l[0] ? ' on' : ''), type: 'button', title: l[0] === 'de' ? 'Deutsch' : 'English', onclick: function () { App.setLang(l[0]); App.go(App.view, App.view === 'settings' ? { tab: 'general' } : undefined); } }, l[1])); });
       var brand = h('div', { class: 'brand' }, [h('div', { class: 'logo', html: LOGO }),
         h('div', {}, [h('div', { class: 'bn1', text: 'Königsweg' }), h('div', { class: 'bn2', text: 'Schach offline' })])]);
       var main = App.host = h('main', { class: 'main' });
-      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
+      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) || window.Capacitor ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
       app.appendChild(main);
     };
     App.shell();
+    /* Android-App (Capacitor): Zurück-Taste, dauerhafter Speicher */
+    App.toast = function (txt) { var t = h('div', { class: 'toast', text: txt }); document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 1800); };
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+    try {
+      var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App, lastBack = 0;
+      if (capApp && capApp.addListener) capApp.addListener('backButton', function () {
+        if (document.querySelector('.modal, .overlay, .shade')) { var cl = document.querySelector('.modal .x, .overlay .x'); if (cl) cl.click(); return; }
+        if (document.body.classList.contains('in-game')) { App.toast(T('Zum Verlassen unten „Zurück zum Menü“ nutzen')); return; }
+        if (App.view !== 'play') { App.go('play'); return; }
+        var now = Date.now(); if (now - lastBack < 2000) { capApp.exitApp(); return; }
+        lastBack = now; App.toast(T('Nochmal drücken zum Beenden'));
+      });
+    } catch (e) { }
     document.addEventListener('pointerdown', function () { Sound.ctx(); }, { once: true });
     App.go('play');
   };

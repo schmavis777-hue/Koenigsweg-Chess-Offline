@@ -1,0 +1,10 @@
+{
+  "appId": "ch.koenigsweg.schach",
+  "appName": "Königsweg",
+  "webDir": "www",
+  "backgroundColor": "#14171c",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

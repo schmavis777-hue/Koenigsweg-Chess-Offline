@@ -65,6 +65,17 @@ After this you no longer need Node.js, the ZIP or an internet connection to play
 ### Quickest way to try it without building anything
 Extract the ZIP and double-click **`dist/schach.html`**. It opens in Chrome, Edge or Firefox and works offline. Some browser features (such as the optional voice setup) can behave slightly differently than in the desktop app.
 
+### Android app (APK, portrait)
+
+The app also runs on Android phones as a real app. The phone layout (bottom tab bar, full-width board) is built in, and the coach voice works the same way (system voice, ElevenLabs, stored sentence and word packs). You build the APK on your Windows PC:
+
+1. Install **Node.js LTS** (see above). Nothing else: the script downloads Java 17 and the Android SDK itself.
+2. Double-click **`BAUEN-ANDROID.bat`**. The first run downloads about 1.5 GB and takes several minutes. Later runs are fast.
+3. When it says "Fertig", the file **`Koenigsweg-Android.apk`** is in the project folder.
+4. Copy it to your phone (USB, cloud, mail), tap it and allow "Install from unknown sources". The APK is signed with the debug key, which is fine for your own use. It is not meant for the Play Store.
+
+Notes: the app is locked to portrait. The Android back button goes back to the main menu and exits on a double press. Stored voice packs live in the app's storage, so create them inside the app on the phone (or use ElevenLabs online). If the build fails, run the bat again and read the last messages; the usual causes are no internet or too little disk space (about 3 GB).
+
 ### Other options
 - **Desktop window without building an `.exe`:** double-click `STARTEN.bat`, or run `npm install` once and then `npm start`.
 - **Command line build:** `npm install` then `npm run dist`. The files appear in `release/`.
@@ -104,6 +115,7 @@ src/js/engine.js       search (alpha-beta, TT, LMR, null move), Elo scaling, bot
 src/js/coach.js        move classification, accuracy, coach texts
 src/js/coach_var.js    phrase variety and no-repeat memory
 web/index.html         the same app as a single page, published at koenigswegchess.netlify.app (rebuilt by `node build.js`)
+BAUEN-ANDROID.bat      builds the Android APK (Capacitor project in app-android/)
 src/js/data*.js        openings, bots, time controls (data_lichess.js is generated)
 src/js/voice.js        voice clips, speech output, ElevenLabs cache and packs
 src/js/board.js        board, SVG pieces, drag and drop, premove, arrows

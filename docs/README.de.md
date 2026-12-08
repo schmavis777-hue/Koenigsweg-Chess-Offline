@@ -97,3 +97,12 @@ Bewertungen und Meldungen werden aus Anfang, Kern und Schluss zusammengesetzt (p
 - ElevenLabs: Einstellung „Ausdruck“ (ruhig, natürlich, lebhaft) steuert Stabilität und Stil der Stimme. Jeder Satz wird zusammen mit dem Satz davor und danach gesendet, damit die Betonung durchläuft. Großbuchstaben und Ausrufezeichen-Ketten werden vor dem Sprechen geglättet. Die Einstellung gilt für neu erzeugte Sätze; schon gespeicherte bleiben wie sie sind. Gegen den echten Dienst ist das nicht getestet.
 - Windows-Stimme: Es wird bevorzugt eine „Natural“-Stimme gewählt (falls installiert); Tempo und Tonhöhe schwanken leicht. Natürlichere Windows-Stimmen gibt es unter Einstellungen → Zeit und Sprache → Sprache.
 - Aus Wörtern zusammengesetzte Sätze haben weiche Übergänge, klingen aber weiterhin weniger natürlich als ganze Sätze.
+
+## Android-App (APK, Hochformat)
+
+1. Node.js LTS installieren (wie oben). Mehr nicht: Java 17 und das Android-SDK lädt das Skript selbst.
+2. **`BAUEN-ANDROID.bat`** doppelklicken. Beim ersten Mal sind das etwa 1,5 GB und einige Minuten.
+3. Danach liegt **`Koenigsweg-Android.apk`** im Projektordner.
+4. Aufs Handy kopieren, antippen, „Installation aus unbekannten Quellen“ erlauben. Die APK ist mit dem Debug-Schlüssel signiert, das reicht für den eigenen Gebrauch (nicht für den Play Store).
+
+Die App ist auf Hochformat festgelegt, hat unten eine Tab-Leiste und ein Brett in voller Breite. Die Coach-Stimme funktioniert wie am PC. Die Zurück-Taste führt ins Hauptmenü, doppelt drücken beendet die App.

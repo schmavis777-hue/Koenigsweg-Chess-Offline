@@ -86,8 +86,8 @@
 
   /* ---------- Navigation ---------- */
   var NAV = [
-    ['play', '♟', 'Gegen Bots spielen'], ['train', '🎓', 'Training mit Coach'], ['openings', '📖', 'Eröffnungen'],
-    ['analysis', '🔍', 'Partieanalyse'], ['settings', '⚙', 'Einstellungen']
+    ['play', '♟', 'Gegen Bots spielen', 'Spielen'], ['train', '🎓', 'Training mit Coach', 'Training'], ['openings', '📖', 'Eröffnungen', 'Eröffnungen'],
+    ['analysis', '🔍', 'Partieanalyse', 'Analyse'], ['settings', '⚙', 'Einstellungen', 'Optionen']
   ];
   App.go = function (view, params) {
     if (App.cur && App.cur.destroy) { try { App.cur.destroy(); } catch (e) { } }
@@ -402,16 +402,29 @@
     App.shell = function () {
       var app = document.getElementById('app'); app.innerHTML = '';
       App.nav = h('nav', { class: 'nav-list' });
-      NAV.forEach(function (n) { App.nav.appendChild(h('button', { class: 'nav-i' + (App.view === n[0] ? ' on' : ''), type: 'button', 'data-v': n[0], onclick: function () { App.go(n[0]); } }, [h('span', { class: 'ni', text: n[1] }), h('span', { text: n[2] })])); });
+      NAV.forEach(function (n) { App.nav.appendChild(h('button', { class: 'nav-i' + (App.view === n[0] ? ' on' : ''), type: 'button', 'data-v': n[0], onclick: function () { App.go(n[0]); } }, [h('span', { class: 'ni', text: n[1] }), h('span', { class: 'nl', text: n[2] }), h('span', { class: 'ns', text: n[3] })])); });
       var lg = h('div', { class: 'lang-sw' });
       [['de', 'DE'], ['en', 'EN']].forEach(function (l) { lg.appendChild(h('button', { class: 'lg' + (App.settings.lang === l[0] ? ' on' : ''), type: 'button', title: l[0] === 'de' ? 'Deutsch' : 'English', onclick: function () { App.setLang(l[0]); App.go(App.view, App.view === 'settings' ? { tab: 'general' } : undefined); } }, l[1])); });
       var brand = h('div', { class: 'brand' }, [h('div', { class: 'logo', html: LOGO }),
         h('div', {}, [h('div', { class: 'bn1', text: 'Königsweg' }), h('div', { class: 'bn2', text: 'Schach offline' })])]);
       var main = App.host = h('main', { class: 'main' });
-      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
+      app.appendChild(h('aside', { class: 'side' }, [brand, App.nav, lg, (/Electron/i.test(navigator.userAgent) || window.Capacitor ? null : h('a', { class: 'get-desktop', href: 'https://github.com/schmavis777-hue/Koenigsweg-Chess-Offline', target: '_blank', rel: 'noopener noreferrer', title: T('Desktop-Version (Windows) auf GitHub holen') }, [h('span', { class: 'ni', text: '⬇' }), h('span', { text: T('Desktop-Version holen') })])), h('div', { class: 'side-foot', text: 'Alles kostenlos · komplett offline' })]));
       app.appendChild(main);
     };
     App.shell();
+    /* Android-App (Capacitor): Zurück-Taste, dauerhafter Speicher */
+    App.toast = function (txt) { var t = h('div', { class: 'toast', text: txt }); document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 1800); };
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+    try {
+      var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App, lastBack = 0;
+      if (capApp && capApp.addListener) capApp.addListener('backButton', function () {
+        if (document.querySelector('.modal, .overlay, .shade')) { var cl = document.querySelector('.modal .x, .overlay .x'); if (cl) cl.click(); return; }
+        if (document.body.classList.contains('in-game')) { App.toast(T('Zum Verlassen unten „Zurück zum Menü“ nutzen')); return; }
+        if (App.view !== 'play') { App.go('play'); return; }
+        var now = Date.now(); if (now - lastBack < 2000) { capApp.exitApp(); return; }
+        lastBack = now; App.toast(T('Nochmal drücken zum Beenden'));
+      });
+    } catch (e) { }
     document.addEventListener('pointerdown', function () { Sound.ctx(); }, { once: true });
     App.go('play');
   };

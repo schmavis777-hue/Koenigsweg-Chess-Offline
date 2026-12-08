@@ -7,7 +7,8 @@ const main = ['js/i18n.js', 'js/i18n_en.js', 'js/core.js', 'js/data.js', 'js/dat
 if (/<\/script/i.test(worker + main)) throw new Error('Unzulässiges </script im Code');
 const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:; worker-src blob:; script-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src https://api.elevenlabs.io">
 <title>Königsweg – Schach offline</title>
 <style>${css}</style></head>
