@@ -17,6 +17,10 @@ if errorlevel 1 (
   goto fehler
 )
 
+rem Windows-Zertifikatsspeicher mitbenutzen (Virenscanner/Firmennetz)
+node --use-system-ca -e "0" >nul 2>nul
+if not errorlevel 1 set "NODE_OPTIONS=--use-system-ca"
+set "JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=Windows-ROOT"
 set "TOOLS=%USERPROFILE%\koenigsweg-android-tools"
 set "JDKROOT=%TOOLS%\jdk17"
 set "SDK=%TOOLS%\android-sdk"
@@ -116,6 +120,7 @@ echo.
 echo Fehler beim Bauen. Pruefe die Meldungen oben. Haeufige Ursachen:
 echo  - kein Internet (Java, Android-SDK und Gradle werden geladen)
 echo  - zu wenig Speicherplatz (ca. 3 GB frei sein)
-echo  - Virenscanner blockiert die Downloads
+echo  - Virenscanner blockiert die Downloads (HTTPS-Scan kurz ausschalten
+    oder per Handy-Hotspot bauen, bei "certificate"-Fehlern)
 pause
 exit /b 1
