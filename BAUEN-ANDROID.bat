@@ -17,6 +17,10 @@ if errorlevel 1 (
   goto fehler
 )
 
+rem Windows-Zertifikatsspeicher mitbenutzen (Virenscanner/Firmennetz)
+node --use-system-ca -e "0" >nul 2>nul
+if not errorlevel 1 set "NODE_OPTIONS=--use-system-ca"
+set "JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=Windows-ROOT"
 set "TOOLS=%USERPROFILE%\koenigsweg-android-tools"
 set "JDKROOT=%TOOLS%\jdk17"
 set "SDK=%TOOLS%\android-sdk"
