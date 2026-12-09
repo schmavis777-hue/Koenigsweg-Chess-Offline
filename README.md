@@ -83,8 +83,6 @@ Notes: the app is locked to portrait. The Android back button goes back to the m
 - **macOS and Linux:** `BAUEN.bat` is Windows only. Run `npm install && npm start` to use the desktop window. Building installers for these systems is untested.
 
 ### Troubleshooting
-
-- `self-signed certificate in certificate chain` while downloading Electron: an antivirus "HTTPS scan" or a company network is rewriting the connection. `BAUEN.bat` already uses the Windows certificate store. If it still fails, switch off the web shield / HTTPS scanning briefly, use a phone hotspot, or answer "J" when the script offers to disable the certificate check for this one build.
 | Problem | Fix |
 |---|---|
 | "Node.js fehlt" (Node.js is missing) | Install Node.js LTS from [nodejs.org](https://nodejs.org), then close and reopen the window and run `BAUEN.bat` again. |
