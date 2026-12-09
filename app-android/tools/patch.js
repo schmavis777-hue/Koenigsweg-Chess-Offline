@@ -55,4 +55,13 @@ fs.rmSync(path.join(res, 'mipmap-anydpi-v26'), { recursive: true, force: true })
     if (fs.existsSync(s) && fs.existsSync(path.dirname(t))) fs.copyFileSync(s, t);
   });
 });
+/* 4. Optional: Gradle aus lokaler Datei statt per Java-Download (hilft bei Zertifikatsproblemen) */
+if (process.argv[3]) {
+  const wp = path.join(root, 'gradle', 'wrapper', 'gradle-wrapper.properties');
+  if (fs.existsSync(wp)) {
+    const url = 'file:///' + process.argv[3].replace(/\\/g, '/').replace(/:/g, '\\:');
+    fs.writeFileSync(wp, fs.readFileSync(wp, 'utf8').replace(/^distributionUrl=.*$/m, 'distributionUrl=' + url));
+    console.log('Gradle kommt aus lokaler Datei: ' + process.argv[3]);
+  }
+}
 console.log('Android-Projekt angepasst (Hochformat, Mikrofon, Audio, Icons).');

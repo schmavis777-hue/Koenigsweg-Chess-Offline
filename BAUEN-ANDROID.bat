@@ -81,7 +81,13 @@ if not exist android (
   call npx cap add android
   if errorlevel 1 goto fehler
 )
-call node tools\patch.js
+set "GRADLEZIP=%TOOLS%\gradle-8.2.1-all.zip"
+if not exist "%GRADLEZIP%" (
+  echo Gradle herunterladen ^(ueber Windows, nicht ueber Java^) ...
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing 'https://services.gradle.org/distributions/gradle-8.2.1-all.zip' -OutFile '%GRADLEZIP%'"
+  if errorlevel 1 ( del "%GRADLEZIP%" >nul 2>nul )
+)
+if exist "%GRADLEZIP%" ( call node tools\patch.js android "%GRADLEZIP%" ) else ( call node tools\patch.js )
 if errorlevel 1 goto fehler
 call npx cap sync android
 if errorlevel 1 goto fehler
